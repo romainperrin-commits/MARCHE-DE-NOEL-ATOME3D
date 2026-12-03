@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="2026-12-02 noel-r22">
+<meta name="build" content="2026-12-03 noel-r25">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Ho Ho Haut - Le jeu de Noël Atome3D</title>
@@ -439,6 +439,52 @@ html,body,.goBtn,#lift,#hud,#lbCard,#lbCard *{font-family:Poppins,system-ui,-app
 #bagMsg{display:block;font:600 13px/1.4 Poppins,system-ui,sans-serif;color:#fff;opacity:1}
 #bagBox #bagMsg b{color:#ffd36b;font-weight:800;font-size:inherit;letter-spacing:0;display:inline;text-transform:none}
 #bagMsg .rgl{display:block;margin-top:6px;color:#fff;opacity:.85;font-size:12px;text-decoration:underline}
+#addModal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,20,8,.4);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .22s}
+#addModal.on{opacity:1}#addModal[hidden]{display:none}
+.amCard{width:min(92vw,380px);box-sizing:border-box;padding:24px 20px 18px;border-radius:22px;background:rgba(10,30,18,.92);border:3px solid var(--wood,#c89458);color:#fff;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5);transform:translateY(14px) scale(.96);transition:transform .28s cubic-bezier(.2,.9,.3,1.3);font:600 15px/1.45 Poppins,system-ui,sans-serif}
+#addModal.on .amCard{transform:none}
+.amIcon svg{width:58px;height:58px;display:block;margin:0 auto 10px}
+#addTitle{margin:0 0 8px;font-size:17px;font-weight:800}
+.amSub{margin:0 0 18px;opacity:.95}.amSub b{color:#ffd36b;font-weight:800}
+.amBtn{display:block;padding:14px 12px;border-radius:14px;background:linear-gradient(180deg,#8fcb36,#6aa823);box-shadow:0 4px 0 #3f8a22;color:#fff;font:800 17px/1 Poppins,system-ui,sans-serif;letter-spacing:.5px;text-decoration:none}
+.amBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #3f8a22}
+.amBack{margin-top:12px;border:0;background:none;color:rgba(255,255,255,.8);font:600 13px Poppins,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+#howto{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(5,16,9,.84);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);font-family:Poppins,system-ui,sans-serif;color:#fff;opacity:1;transition:opacity .25s}
+#howto.hidden{display:none}#howto.out{opacity:0}
+#howto .htZones{position:absolute;inset:0;display:none}
+#howto.mob .htZones{display:flex}
+.htZ{flex:1;background:rgba(139,210,46,.07)}
+.htZ.l{border-right:3px dashed rgba(139,210,46,.65)}
+.htZ.l{animation:htz 1.6s ease-in-out infinite}.htZ.r{animation:htz 1.6s ease-in-out .8s infinite}
+@keyframes htz{0%,100%{background:rgba(139,210,46,.05)}20%{background:rgba(139,210,46,.22)}}
+.htIn{position:relative;width:min(100%,460px);padding:22px 18px;box-sizing:border-box;text-align:center;display:flex;flex-direction:column;align-items:center}
+#howto.mob #htTitle{background:rgba(5,16,9,.94);padding:4px 14px;border-radius:14px}
+#howto.mob .htPanel,#howto.mob .htBot{background:rgba(5,16,9,.94);border-radius:16px;padding:12px 14px;box-sizing:border-box}
+#howto.mob .htBot{margin-top:12px;padding-bottom:16px}
+#howto.mob .htBot .htTxt2{margin:0 auto 14px}
+#htTitle{font-weight:800;font-size:clamp(24px,7vw,34px);letter-spacing:2px;text-shadow:0 3px 0 rgba(0,0,0,.4),0 0 24px rgba(139,210,46,.35);margin-bottom:18px}
+.htMob,.htPc{display:none;width:100%}
+#howto.mob .htMob{display:block}#howto.pc .htPc{display:block}
+.htCols{display:flex;width:100%}
+.htCol{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.htHand svg{width:clamp(64px,19vw,92px);height:auto;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.htCol.l .htHand{animation:htp 1.6s ease-in-out infinite}.htCol.r .htHand{animation:htp 1.6s ease-in-out .8s infinite}
+.htCol.l .rip{animation:htr 1.6s ease-out infinite}.htCol.r .rip{animation:htr 1.6s ease-out .8s infinite}
+@keyframes htp{0%,100%{transform:translateY(0)}15%{transform:translateY(7px) scale(.94)}30%{transform:translateY(0)}}
+@keyframes htr{0%{opacity:0;transform:scale(.3)}15%{opacity:1}45%,100%{opacity:0;transform:scale(1.5)}}
+.rip{transform-box:fill-box;transform-origin:center}
+.htDir{display:flex;align-items:center;gap:6px;font-weight:800;font-size:clamp(14px,4.2vw,18px);letter-spacing:2px;color:#8bd22e}
+.htChev{font-size:.8em}
+.htKeys{display:flex;justify-content:center;gap:18px}
+.htKey{width:84px;height:84px;border-radius:18px;background:linear-gradient(180deg,#d9a868,#c89458);box-shadow:0 7px 0 #a8733a,0 10px 18px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.htKey.k1{animation:htk 1.6s ease-in-out infinite}.htKey.k2{animation:htk 1.6s ease-in-out .8s infinite}
+@keyframes htk{0%,100%{transform:translateY(0);box-shadow:0 7px 0 #a8733a,0 10px 18px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35)}15%{transform:translateY(6px);box-shadow:0 1px 0 #a8733a,0 3px 8px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35)}30%{transform:translateY(0)}}
+.htKeyLbl{display:flex;justify-content:center;gap:18px;margin-top:12px}
+.htKeyLbl span{width:84px;font-weight:800;font-size:13px;letter-spacing:2px;color:#8bd22e}
+.htTxt{margin:18px auto 0;max-width:340px;font-weight:600;font-size:clamp(14px,4vw,16px);line-height:1.45}
+.htTxt b,.htTxt2 b{color:#ffc83d;font-weight:800}
+.htTxt2{margin:10px auto 22px;max-width:340px;font-weight:600;font-size:clamp(13px,3.7vw,15px);line-height:1.45;opacity:.9}
+#htGo{background:linear-gradient(180deg,var(--grn1,#8bd22e),var(--grn2,#5fae1f));color:#fff;box-shadow:0 4px 0 #3c7a12;font-family:Poppins,system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -491,6 +537,27 @@ html,body,.goBtn,#lift,#hud,#lbCard,#lbCard *{font-family:Poppins,system-ui,-app
     <div id="cdots" aria-label="Changer de personnage"></div>
   </div>
   <button id="sndBtn" type="button" aria-label="Son"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="6" width="112" height="110" rx="30" fill="#a8733a"/><rect x="4" y="2" width="112" height="108" rx="30" fill="#c89458"/><path d="M26 46h18l22-18v64L44 74H26z" fill="#fff"/><g id="sndOn" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M80 44q12 16 0 32"/><path d="M92 33q22 27 0 54"/></g><path id="sndOff" d="M80 46l24 28M104 46L80 74" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></button>
+<div id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle" hidden><div class="amCard"><div class="amIcon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#7db829"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p id="addTitle">Votre cadeau et son offre ont bien &eacute;t&eacute; ajout&eacute;s &agrave; votre panier.</p><p class="amSub">N&rsquo;oubliez pas de le compl&eacute;ter jusqu&rsquo;&agrave; <b>50&nbsp;&euro;&nbsp;TTC</b> pour en profiter.</p><a id="amGo" href="#" class="amBtn">VOIR MON PANIER</a><button id="amBack" type="button" class="amBack">Revenir au jeu</button></div></div>
+<div id="howto" class="hidden" role="dialog" aria-modal="true" aria-labelledby="htTitle">
+  <div class="htZones" aria-hidden="true"><div class="htZ l"></div><div class="htZ r"></div></div>
+  <div class="htIn">
+    <div id="htTitle">COMMENT JOUER</div>
+    <div class="htMob">
+      <div class="htCols">
+        <div class="htCol l"><div class="htHand"><svg viewBox="0 0 80 96" aria-hidden="true"><circle class="rip" cx="30" cy="18" r="16" fill="none" stroke="#8bd22e" stroke-width="4"/><path d="M24 20a6 6 0 0 1 12 0v30l4-1V40a6 6 0 0 1 12 0v12l3-.5V46a6 6 0 0 1 12 0v6a6 6 0 0 1 11 3v14c0 14-10 25-24 25H47c-8 0-13-4-17-10L15 62a6.5 6.5 0 0 1 10-8l-1 0z" fill="#fff" stroke="#06100a" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="htDir"><span class="htChev">&#9664;</span>GAUCHE</div></div>
+        <div class="htCol r"><div class="htHand"><svg viewBox="0 0 80 96" aria-hidden="true"><circle class="rip" cx="30" cy="18" r="16" fill="none" stroke="#8bd22e" stroke-width="4"/><path d="M24 20a6 6 0 0 1 12 0v30l4-1V40a6 6 0 0 1 12 0v12l3-.5V46a6 6 0 0 1 12 0v6a6 6 0 0 1 11 3v14c0 14-10 25-24 25H47c-8 0-13-4-17-10L15 62a6.5 6.5 0 0 1 10-8l-1 0z" fill="#fff" stroke="#06100a" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="htDir">DROITE<span class="htChev">&#9654;</span></div></div>
+      </div>
+      <p class="htTxt htPanel">L&rsquo;&eacute;cran est coup&eacute; en <b>deux</b>&nbsp;: touche &agrave; <b>gauche</b> ou &agrave; <b>droite</b> pour diriger ton Ratome.</p>
+    </div>
+    <div class="htPc">
+      <div class="htKeys"><div class="htKey k1">&#9664;</div><div class="htKey k2">&#9654;</div></div>
+      <div class="htKeyLbl"><span>GAUCHE</span><span>DROITE</span></div>
+      <p class="htTxt">Dirige ton Ratome avec les <b>fl&egrave;ches</b> du clavier.</p>
+    </div>
+    <div class="htBot"><p class="htTxt2">Il rebondit tout seul&nbsp;: monte le plus <b>haut</b> possible&nbsp;!</p>
+    <button id="htGo" class="goBtn" type="button">C&rsquo;EST PARTI&nbsp;!</button></div>
+  </div>
+</div>
   <div id="lbOverlay">
     <div id="lbCard" role="dialog" aria-modal="true" aria-label="Classement">
       <div id="lbHead"><div id="lbTitle">CLASSEMENT</div><button id="lbClose" type="button">FERMER</button></div>
@@ -771,6 +838,7 @@ function scorch(cx){
 }
 const DEB=[];
 function takeoff(){
+  if(S.howto) return;
   if(!S.idle||performance.now()-S.startT<250) return;
   const t=performance.now(), cx=S.px+charW/2, sc=H/844;
   S.idle=false; liftEl.classList.remove('on'); SND.takeoff();
@@ -1497,7 +1565,7 @@ function bagShow(code){
   code=code||BAG.code; BAG_CODE=code;
   document.getElementById('bagCodeTxt').textContent=code;
   document.getElementById('bagCode').style.display='flex'; document.getElementById('bagRow').style.display='flex';
-  const p=document.getElementById('bagProfit'); p.href=bagCartUrl(code); p.style.display='block';
+  const p=document.getElementById('bagProfit'); p.href=bagCartUrl(code); p.target='_top'; p.style.display='block';
   document.getElementById('bagMsg').innerHTML='Ton tote bag t\u2019attend sur atome3d.com.<br><b>Code utilisable une seule fois par client</b>, valable d\u00e8s <b>50&nbsp;\u20ac&nbsp;TTC</b> de commande sur atome3d.com. Dans la limite des stocks disponibles.<a class="rgl" href="reglement.html" target="_top">Voir le r\u00e8glement de l\u2019offre</a>';
   document.getElementById('bagBtn').style.display='none'; document.getElementById('bagGo').style.display='none';
 }
@@ -1507,7 +1575,14 @@ let BAG_CODE='';
     function ok(){ s.textContent='COPI\u00c9 !'; setTimeout(function(){ s.textContent=t; },1300); }
     try{ navigator.clipboard.writeText(t).then(ok,function(){ fb(); }); }catch(_){ fb(); }
     function fb(){ var a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy'); ok();}catch(e){} a.remove(); } });
-  var pf=document.getElementById('bagProfit'); if(pf) pf.addEventListener('click',function(e){ e.stopPropagation(); try{ navigator.clipboard&&navigator.clipboard.writeText(BAG_CODE||BAG.code); }catch(_){} });
+  var pf=document.getElementById('bagProfit'); if(pf) pf.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); try{ navigator.clipboard&&navigator.clipboard.writeText(BAG_CODE||BAG.code).catch(function(){}); }catch(_){} openAdd(pf.href); });
+  var M=document.getElementById('addModal'), MG=document.getElementById('amGo');
+  function goTop(u){ try{ window.top.location.href=u; }catch(_){ var w=window.open(u,'_blank'); if(!w) window.location.href=u; } }
+  function openAdd(url){ MG.href=url; MG.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); goTop(url); }; M.hidden=false; requestAnimationFrame(function(){ M.classList.add('on'); }); }
+  function closeAdd(){ M.classList.remove('on'); setTimeout(function(){ M.hidden=true; },220); }
+  document.getElementById('amBack').addEventListener('click',function(e){ e.stopPropagation(); closeAdd(); });
+  M.addEventListener('click',function(e){ e.stopPropagation(); if(e.target===M) closeAdd(); });
+  M.addEventListener('pointerdown',function(e){ e.stopPropagation(); });
 })();
 function bagClaim(){
   const btn=document.getElementById('bagBtn'), msg=document.getElementById('bagMsg');
@@ -1519,7 +1594,7 @@ function bagClaim(){
   }).catch(function(){ msg.textContent='Connexion impossible. R\u00e9essaie dans un instant.'; btn.disabled=false; btn.textContent='R\u00c9CUP\u00c9RER MON TOTEBAG'; });
 }
 document.getElementById('bagBtn').addEventListener('click',bagClaim);
-(function(){ if(BAG.hub){ var c=document.getElementById('closeBtn'); if(c){ c.href=BAG.hub; c.target='_top'; } } })();
+(function(){ if(BAG.hub){ var c=document.getElementById('closeBtn'); if(c){ c.href=BAG.hub; c.target=/^https?:/i.test(BAG.hub)?'_top':'_self'; } } })();
 function jsonp(url,o){
   const timeoutMs=(o&&o.timeoutMs)||8000;
   return new Promise(function(resolve,reject){
@@ -1933,7 +2008,20 @@ function start(){
   last=0; acc=0; reset(); requestAnimationFrame(loop);
 }
 
-function launch(){ SND.go(); start(); }
+function launch(){ SND.go(); start(); showHowto(); }
+/* ---- ecran "comment jouer" (apres le choix du personnage) ---- */
+const howEl=document.getElementById('howto');
+function showHowto(){
+  S.howto=true; howEl.classList.add(isTouch?'mob':'pc'); howEl.classList.remove('hidden','out');
+}
+function hideHowto(){
+  if(!S.howto) return; howEl.classList.add('out'); S.keyDir=0;
+  setTimeout(function(){ howEl.classList.add('hidden'); howEl.classList.remove('out'); S.howto=false; },250);
+}
+howEl.addEventListener('click',function(e){ e.stopPropagation(); hideHowto(); });
+['pointerdown','mousedown'].forEach(function(ev){ howEl.addEventListener(ev,function(e){ e.stopPropagation(); }); });
+window.addEventListener('keydown',function(e){ if(S.howto&&!howEl.classList.contains('out')){ e.preventDefault(); e.stopImmediatePropagation(); hideHowto(); } },true);
+
 
 /* ---------- controles ---------- */
 /* l ecran est coupe en deux : appui a gauche = fleche gauche, a droite = fleche droite */
