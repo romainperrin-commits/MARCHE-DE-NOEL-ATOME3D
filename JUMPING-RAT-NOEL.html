@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="2026-12-03 noel-r25">
+<meta name="build" content="2026-12-04 noel-r28">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Ho Ho Haut - Le jeu de Noël Atome3D</title>
@@ -485,6 +485,7 @@ html,body,.goBtn,#lift,#hud,#lbCard,#lbCard *{font-family:Poppins,system-ui,-app
 .htTxt b,.htTxt2 b{color:#ffc83d;font-weight:800}
 .htTxt2{margin:10px auto 22px;max-width:340px;font-weight:600;font-size:clamp(13px,3.7vw,15px);line-height:1.45;opacity:.9}
 #htGo{background:linear-gradient(180deg,var(--grn1,#8bd22e),var(--grn2,#5fae1f));color:#fff;box-shadow:0 4px 0 #3c7a12;font-family:Poppins,system-ui,sans-serif}
+#bagBox #bagRow,#bagBox #bagCode{display:none!important}
 </style>
 </head>
 <body>
@@ -1514,6 +1515,7 @@ const BAG={
   handle:"",                        // adresse du produit totebag, ex : tote-bag-noel (atome3d.com/products/<handle>)
   api:"",                           // URL de l Apps Script des codes totebag (voir guide)
   shop:"https://atome3d.com",       // boutique Shopify
+  url:"https://atome3d.com/cart/58559370527101:1?&storefront=true",  // lien panier du tote bag (reduction automatique Shopify)
   variant:"58559370527101",         // ID de variante du totebag (numerique)
   code:"TOTEBAG26",                 // code de reduction
   hub:"index.html#menu"                          // adresse de la page hub (la croix y renvoie), ex : https://atome3d.com/pages/noel
@@ -1560,13 +1562,13 @@ function bagStartRun(){
   S.runToken=''; if(!BAG.api) return;
   jsonp(BAG.api+'?action=start&did='+encodeURIComponent(deviceId())).then(function(r){ if(r&&r.ok) S.runToken=r.token; }).catch(function(){});
 }
-function bagCartUrl(code){ code=code||BAG.code; return BAG.variant ? BAG.shop+'/cart/'+encodeURIComponent(BAG.variant)+':1?discount='+encodeURIComponent(code) : BAG.shop+'/discount/'+encodeURIComponent(code); }
+function bagCartUrl(){ return BAG.url; }
 function bagShow(code){
   code=code||BAG.code; BAG_CODE=code;
   document.getElementById('bagCodeTxt').textContent=code;
   document.getElementById('bagCode').style.display='flex'; document.getElementById('bagRow').style.display='flex';
   const p=document.getElementById('bagProfit'); p.href=bagCartUrl(code); p.target='_top'; p.style.display='block';
-  document.getElementById('bagMsg').innerHTML='Ton tote bag t\u2019attend sur atome3d.com.<br><b>Code utilisable une seule fois par client</b>, valable d\u00e8s <b>50&nbsp;\u20ac&nbsp;TTC</b> de commande sur atome3d.com. Dans la limite des stocks disponibles.<a class="rgl" href="reglement.html" target="_top">Voir le r\u00e8glement de l\u2019offre</a>';
+  document.getElementById('bagMsg').innerHTML='Ton tote bag t\u2019attend sur atome3d.com.<br><b>Offre valable une seule fois par client</b>, d\u00e8s <b>50&nbsp;\u20ac&nbsp;TTC</b> de commande sur atome3d.com. Dans la limite des stocks disponibles.<a class="rgl" href="reglement.html" target="_top">Voir le r\u00e8glement de l\u2019offre</a>';
   document.getElementById('bagBtn').style.display='none'; document.getElementById('bagGo').style.display='none';
 }
 let BAG_CODE='';
@@ -1575,7 +1577,7 @@ let BAG_CODE='';
     function ok(){ s.textContent='COPI\u00c9 !'; setTimeout(function(){ s.textContent=t; },1300); }
     try{ navigator.clipboard.writeText(t).then(ok,function(){ fb(); }); }catch(_){ fb(); }
     function fb(){ var a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy'); ok();}catch(e){} a.remove(); } });
-  var pf=document.getElementById('bagProfit'); if(pf) pf.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); try{ navigator.clipboard&&navigator.clipboard.writeText(BAG_CODE||BAG.code).catch(function(){}); }catch(_){} openAdd(pf.href); });
+  var pf=document.getElementById('bagProfit'); if(pf) pf.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openAdd(pf.href); });
   var M=document.getElementById('addModal'), MG=document.getElementById('amGo');
   function goTop(u){ try{ window.top.location.href=u; }catch(_){ var w=window.open(u,'_blank'); if(!w) window.location.href=u; } }
   function openAdd(url){ MG.href=url; MG.onclick=function(ev){ ev.preventDefault(); ev.stopPropagation(); goTop(url); }; M.hidden=false; requestAnimationFrame(function(){ M.classList.add('on'); }); }

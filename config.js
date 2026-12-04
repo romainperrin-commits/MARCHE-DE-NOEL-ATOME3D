@@ -1,15 +1,13 @@
 // Réglages du hub Marché de Noël Atome3D
 window.HUB_CONFIG = {
   shop: "https://atome3d.com",                       // boutique Shopify
-  code: "NOEL26",                                    // code cadeau (réduction Shopify)
   gameUrl: "JUMPING-RAT-NOEL.html",                  // jeu (même dossier)
   stlUrl: "https://makerworld.com/fr/@Atome3D",      // FREE STL
-  // ID numérique de la variante Shopify de chaque pack cadeau.
-  // Laisser vide = le bouton applique juste le code (le client ajoute son pack lui-même).
+  // Lien panier de chaque pack (la réduction est gérée automatiquement par la promo Shopify).
   gifts: {
-    1: { variants: ["59179144184189"] },   // Pack pin rouge + porte-clés Ratome
-    2: { variants: ["59179127210365"] },   // Pack pin jaune + porte-clés lanière
-    3: { variants: ["59179137859965"] },   // Pack pin vert + porte-clés plateau
-    4: { variants: ["59179153293693"] }    // Pack pin bleu + stickers 10 ans
+    1: { url: "https://atome3d.com/cart/59179144184189:1?&storefront=true" },   // Pack pin rouge + porte-clés Ratome
+    2: { url: "https://atome3d.com/cart/59179127210365:1?&storefront=true" },   // Pack pin jaune + porte-clés lanière
+    3: { url: "https://atome3d.com/cart/59179137859965:1?&storefront=true" },   // Pack pin vert + porte-clés plateau
+    4: { url: "https://atome3d.com/cart/59179153293693:1?&storefront=true" }    // Pack pin bleu + stickers 10 ans
   }
 };
